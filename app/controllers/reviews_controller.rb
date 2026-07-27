@@ -17,8 +17,11 @@ class ReviewsController < ApplicationController
             rating: params[:rating],
             description: params[:description]
         )
-
-        render json: review
+        if review.valid?
+            render json: review
+        else
+            render json: {errors: product.errors.full_messages}, status: :unprocessable_entity
+        end
     end
 
     def update
